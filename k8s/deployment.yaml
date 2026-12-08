@@ -12,6 +12,10 @@ spec:
     metadata:
       labels: { app: khai-devops-web }
     spec:
+      # пакет у GHCR приватний: секрет створюється командою
+      # kubectl create secret docker-registry ghcr --docker-server=ghcr.io ...
+      imagePullSecrets:
+        - name: ghcr
       containers:
         - name: web
           image: ghcr.io/danilustvolsky-arch/khai-devops-web:2.0
