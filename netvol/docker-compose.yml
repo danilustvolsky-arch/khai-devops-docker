@@ -1,0 +1,20 @@
+# П. 5: власна мережа і том створені заздалегідь (docker network/volume create) — external
+services:
+  webserver:
+    image: nginx:1.27
+    networks: [mynetwork]
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: mydb
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword   # навчальний приклад; у реальному проєкті — secrets
+    networks: [mynetwork]
+    volumes:
+      - mydbdata:/var/lib/postgresql/data
+networks:
+  mynetwork:
+    external: true
+volumes:
+  mydbdata:
+    external: true

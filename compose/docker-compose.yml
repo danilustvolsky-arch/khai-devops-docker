@@ -1,0 +1,23 @@
+# П. 4: Nginx (зворотний проксі) + веб-застосунок Flask
+services:
+  nginx:
+    image: nginx:1.27
+    ports:
+      - "8090:80"
+    volumes:
+      - ./nginx-conf:/etc/nginx/conf.d:ro
+    networks: [mynetwork]
+    depends_on:
+      flaskapp:
+        condition: service_healthy
+  flaskapp:
+    build:
+      context: ../web
+      args:
+        APP_VERSION: "1.0"
+    image: khai-devops-web:1.0
+    ports:
+      - "5000:5000"
+    networks: [mynetwork]
+networks:
+  mynetwork:

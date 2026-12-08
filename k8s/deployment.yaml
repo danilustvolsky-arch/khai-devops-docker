@@ -1,0 +1,34 @@
+# П. 10: той самий образ у Kubernetes (локальний кластер kind)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: khai-devops-web
+  labels: { app: khai-devops-web }
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: khai-devops-web }
+  template:
+    metadata:
+      labels: { app: khai-devops-web }
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/danilustvolsky-arch/khai-devops-web:2.0
+          ports:
+            - containerPort: 5000
+          readinessProbe:
+            httpGet: { path: /health, port: 5000 }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 250m, memory: 128Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: khai-devops-web
+spec:
+  selector: { app: khai-devops-web }
+  ports:
+    - port: 80
+      targetPort: 5000

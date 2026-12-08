@@ -1,0 +1,10 @@
+# Власний образ Nginx: два віртуальні хости і HTTPS (п. 3 ДЗ)
+FROM nginx:1.27
+LABEL maintainer="Danylo Ustvolsky, KhAI gr. 156n"
+COPY nginx.conf /etc/nginx/nginx.conf
+COPY sites-available/ /etc/nginx/sites-available/
+COPY html/ /usr/share/nginx/html/
+COPY ssl/ /etc/nginx/ssl/
+WORKDIR /etc/nginx
+EXPOSE 80 443
+CMD ["nginx", "-g", "daemon off;"]

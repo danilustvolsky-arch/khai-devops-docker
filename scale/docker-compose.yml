@@ -1,0 +1,16 @@
+# П. 8: балансувальник Nginx перед кількома екземплярами застосунку.
+# Оновлення без простою — blue/green: нова версія піднімається поруч, Nginx
+# перемикається на неї командою nginx -s reload (без розриву з'єднань).
+services:
+  lb:
+    image: nginx:1.27
+    ports:
+      - "8095:80"
+    volumes:
+      - ./conf.d:/etc/nginx/conf.d
+    depends_on: [blue]
+  blue:
+    image: khai-devops-web:1.0
+  green:
+    image: khai-devops-web:2.0
+    profiles: [green]
