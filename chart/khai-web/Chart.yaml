@@ -1,0 +1,8 @@
+apiVersion: v2
+name: khai-web
+description: Веб-застосунок khai-devops-web (Flask) — ДЗ1/Завдання 3, KhAI гр. 156н
+type: application
+version: 0.1.0
+appVersion: "2.0"
+maintainers:
+  - name: Danylo Ustvolsky

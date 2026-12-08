@@ -1,0 +1,6 @@
+khai-web {{ .Values.image.tag }} розгорнуто ({{ .Values.replicaCount }} репліки).
+{{- if .Values.ingress.enabled }}
+Адреса: https://{{ .Values.ingress.host }}/
+{{- else }}
+Доступ: kubectl port-forward svc/{{ include "khai-web.fullname" . }} 8080:{{ .Values.service.port }}
+{{- end }}
