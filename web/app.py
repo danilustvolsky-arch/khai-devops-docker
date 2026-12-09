@@ -10,7 +10,8 @@ VERSION = os.environ.get("APP_VERSION", "dev")
 
 @app.get("/")
 def index():
-    return jsonify(app="khai-devops-web", version=VERSION, host=socket.gethostname())
+    return jsonify(app="khai-devops-web", version=VERSION, host=socket.gethostname(),
+                   deployed_by="Argo CD (GitOps)")
 
 
 @app.get("/health")
